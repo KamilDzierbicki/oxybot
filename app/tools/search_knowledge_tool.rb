@@ -4,7 +4,7 @@ class SearchKnowledgeTool < ApplicationTool
   LIMIT = 5
 
   description "Searches the company's longer documents (strategy, pricing, personas, competitors) and returns matching sections."
-  parameter :query, description: "What to look for, in a few words"
+  parameter :query, description: "What to look for, in a few words, plus the synonyms a document might use (any word may match)"
 
   def execute(query:)
     chunks = account.knowledge_chunks.includes(:knowledge_document).hybrid_search(query, limit: LIMIT)
