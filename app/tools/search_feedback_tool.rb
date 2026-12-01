@@ -1,5 +1,5 @@
 class SearchFeedbackTool < ApplicationTool
-  parameter :query, description: "What to look for, in a few words"
+  parameter :query, description: "What to look for, in a few words, plus the synonyms a customer might have used (any word may match)"
   parameter :product, description: "Optional product slug to search within", required: false
 
   def execute(query:, product: nil)
